@@ -5,9 +5,7 @@
  */
 import { body } from "express-validator";
 
-import { USER_STATUSES } from "../schema/user.schema";
-
-const GENDERS = ["male", "female", "other", "prefer_not_to_say"];
+import { GENDERS, USER_STATUSES } from "../constants/user.constants";
 
 export const registerValidator = [
   body("schoolId").isUUID().withMessage("schoolId must be a valid UUID"),

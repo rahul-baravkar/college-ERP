@@ -1,8 +1,12 @@
 /**
- * User module type contracts: SafeUser (User without hashPassword) plus
- * the request body interfaces consumed by the user controller endpoints.
+ * User module type contracts: SafeUser (User without hashPassword), the
+ * UserStatus union derived from USER_STATUSES, and the request body
+ * interfaces consumed by the user controller endpoints.
  */
-import { User, UserStatus } from "../schema/user.schema";
+import { USER_STATUSES } from "../constants/user.constants";
+import { User } from "../schema/user.schema";
+
+export type UserStatus = (typeof USER_STATUSES)[number];
 
 export type SafeUser = Omit<User, "hashPassword">;
 

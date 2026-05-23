@@ -13,17 +13,11 @@ import {
   integer,
   varchar,
   pgEnum,
+  AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
-export const USER_STATUSES = [
-  "active",
-  "inactive",
-  "suspended",
-  "blocked",
-  "deleted",
-] as const;
-
-export type UserStatus = (typeof USER_STATUSES)[number];
+import { USER_STATUSES } from "../constants/user.constants";
+import { schools } from "../../school/schema/school.schema";
 
 export const userStatusEnum = pgEnum(
   "user_status",
@@ -33,7 +27,9 @@ export const userStatusEnum = pgEnum(
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
 
-  schoolId: uuid("school_id").notNull(),
+  schoolId: uuid("school_id")
+    .notNull()
+    .references((): AnyPgColumn => schools.id),
 
   firstName: text("first_name").notNull(),
   middleName: text("middle_name").notNull(),

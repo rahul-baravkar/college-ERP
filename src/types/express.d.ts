@@ -2,7 +2,7 @@
  * Express type augmentation: extends Express.User with the DB user shape
  * (minus hashPassword) so req.user is fully typed after auth middleware runs.
  */
-import { User as DbUser } from "../app/user/schema/user.schema";
+import { User as DbUser } from "../modules/user/schema/user.schema";
 
 declare global {
   namespace Express {

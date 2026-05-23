@@ -12,6 +12,11 @@ const ERROR_MESSAGE = {
   USER_ALREADY_EXISTS: "User with this email already exists",
   ACCOUNT_LOCKED: "Account is locked. Try again later.",
   ACCOUNT_INACTIVE: "Account is not active",
+  SCHOOL_NOT_FOUND: "School not found",
+  SCHOOL_CODE_ALREADY_EXISTS: "School with this code already exists",
+  SCHOOL_CONFIG_NOT_FOUND: "School config not found",
+  BOOTSTRAP_ALREADY_DONE:
+    "Bootstrap has already been completed; users already exist",
 };
 
 export default ERROR_MESSAGE;

@@ -12,8 +12,8 @@ import asyncHandler from "../utils/async-handler";
 import ERROR_MESSAGE from "../constants/error-message.constants";
 import { CustomJwtPayload, CustomRequest } from "../types/common.types";
 
-import { users } from "../app/user/schema/user.schema";
-import TokenService from "../app/user/services/token.service";
+import { users } from "../modules/user/schema/user.schema";
+import TokenService from "../modules/user/services/token.service";
 
 const tokenService = new TokenService();
 

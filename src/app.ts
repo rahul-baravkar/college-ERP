@@ -14,7 +14,13 @@ import { connectDatabase } from "./database/connection";
 import errorHandlerMiddleware from "./middlewares/error-handler.middleware";
 import morganMiddleware from "./middlewares/morgan.middleware";
 
-import userRouter from "./app/user/routes/user.routes";
+import userRouter from "./modules/user/routes/user.routes";
+import adminRouter from "./modules/role/routes/admin.routes";
+import teacherRouter from "./modules/role/routes/teacher.routes";
+import studentRouter from "./modules/role/routes/student.routes";
+import superAdminRouter from "./modules/role/routes/super-admin.routes";
+import schoolRouter from "./modules/school/routes/school.routes";
+import schoolConfigRouter from "./modules/school/routes/school-config.routes";
 
 export class App {
   private app: Application;
@@ -53,6 +59,12 @@ export class App {
     this.app.get("/api/v1/health", this.healthCheck);
 
     this.app.use("/api/v1/users", userRouter);
+    this.app.use("/api/v1/admin", adminRouter);
+    this.app.use("/api/v1/teacher", teacherRouter);
+    this.app.use("/api/v1/student", studentRouter);
+    this.app.use("/api/v1/super-admin", superAdminRouter);
+    this.app.use("/api/v1/schools", schoolRouter);
+    this.app.use("/api/v1/school-configs", schoolConfigRouter);
 
     this.app.use(errorHandlerMiddleware);
   }

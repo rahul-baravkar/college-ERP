@@ -8,6 +8,13 @@
       "when": 1779044652365,
       "tag": "0000_initial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1779284483419,
+      "tag": "0001_burly_silverclaw",
+      "breakpoints": true
     }
   ]
 }

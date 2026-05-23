@@ -8,9 +8,35 @@ import { Pool } from "pg";
 
 import env from "../config/env.config";
 import logger from "../logger/winston.logger";
-import { users } from "../app/user/schema/user.schema";
+import { users } from "../modules/user/schema/user.schema";
+import { schools } from "../modules/school/schema/school.schema";
+import { schoolConfigs } from "../modules/school/schema/school-config.schema";
+import { batches } from "../modules/school/schema/batch.schema";
+import { departments } from "../modules/school/schema/department.schema";
+import { semesters } from "../modules/school/schema/semester.schema";
+import { divisions } from "../modules/school/schema/division.schema";
+import { subDivisions } from "../modules/school/schema/sub-division.schema";
+import { roles } from "../modules/role/schema/role.schema";
+import { userRoles } from "../modules/role/schema/user-role.schema";
+import { adminProfiles } from "../modules/user-profile/schema/admin-profile.schema";
+import { superAdminProfiles } from "../modules/user-profile/schema/super-admin-profile.schema";
+import { teacherProfiles } from "../modules/user-profile/schema/teacher-profile.schema";
 
-const schema = { users };
+const schema = {
+  users,
+  schools,
+  schoolConfigs,
+  batches,
+  departments,
+  semesters,
+  divisions,
+  subDivisions,
+  roles,
+  userRoles,
+  adminProfiles,
+  superAdminProfiles,
+  teacherProfiles,
+};
 
 const pool = new Pool({
   host: env.db.host,
